@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Busega Market Leaders &amp; Vendors SACCO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1830;
+  --navy-2:#0f2143;
+  --navy-3:#16305e;
+  --black:#05070a;
+  --army:#4b5a2a;
+  --army-light:#7c8f45;
+  --army-dark:#333d1c;
+  --white:#f5f6f2;
+  --muted:#9fb0c9;
+  --danger:#a4423a;
+  --good:#7c8f45;
+  --radius:12px;
+  --shadow:0 10px 30px rgba(0,0,0,.4);
+  --bg:var(--black);
+  --panel:var(--navy-2);
+  --panel-2:var(--navy-3);
+  --text:var(--white);
+  --border:rgba(245,246,242,.08);
+}
+body.light{
+  --bg:#eef1e9;
+  --panel:#ffffff;
+  --panel-2:#f0f3ea;
+  --text:#0a1830;
+  --muted:#4a5568;
+  --border:rgba(10,24,48,.1);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{height:100%;}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  transition:background .3s,color .3s;
+}
+h1,h2,h3,h4,.brand{font-family:'Sora',sans-serif;}
+button{font-family:inherit; cursor:pointer;}
+input,select,textarea{font-family:inherit;}
+::selection{background:var(--army); color:var(--white);}
+a{color:inherit;}
+
+/* ---------- utility ---------- */
+.hidden{display:none !important;}
+.container{max-width:1180px; margin:0 auto; padding:0 20px;}
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:18px;
+}
+.btn{
+  border:none; border-radius:10px; padding:11px 18px; font-weight:600;
+  font-size:14px; transition:transform .15s, opacity .15s, box-shadow .15s;
+  display:inline-flex; align-items:center; gap:8px;
+}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:var(--army); color:var(--white);}
+.btn-primary:hover{box-shadow:0 6px 18px rgba(124,143,69,.35);}
+.btn-outline{background:transparent; border:1px solid var(--border); color:var(--text);}
+.btn-outline:hover{border-color:var(--army-light);}
+.btn-danger{background:var(--danger); color:var(--white);}
+.btn-ghost{background:rgba(245,246,242,.06); color:var(--text);}
+.btn-sm{padding:7px 12px; font-size:12.5px;}
+.pill{
+  display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:99px;
+  font-size:11.5px; font-weight:700; letter-spacing:.02em; text-transform:uppercase;
+}
+.pill.pending{background:rgba(212,160,23,.15); color:#e8b93a;}
+.pill.approved{background:rgba(124,143,69,.18); color:var(--army-light);}
+.pill.rejected{background:rgba(164,66,58,.18); color:#d97066;}
+.field{margin-bottom:14px;}
+.field label{display:block; font-size:12.5px; color:var(--muted); margin-bottom:6px; font-weight:600;}
+.field input, .field select, .field textarea{
+  width:100%; padding:11px 12px; border-radius:9px; border:1px solid var(--border);
+  background:rgba(245,246,242,.04); color:var(--text); font-size:14px; outline:none;
+}
+body.light .field input,body.light .field select,body.light .field textarea{background:#f7f8f3;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--army-light);}
+.pw-wrap{position:relative;}
+.pw-wrap input{padding-right:42px;}
+.pw-toggle{
+  position:absolute; right:10px; top:50%; transform:translateY(-50%);
+  background:none; border:none; color:var(--muted); font-size:16px; padding:4px;
+}
+.grid{display:grid; gap:16px;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+@media(max-width:900px){.grid-3,.grid-4,.grid-2{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.grid-3,.grid-4,.grid-2{grid-template-columns:1fr;}}
+table{width:100%; border-collapse:collapse; font-size:13.5px;}
+th,td{text-align:left; padding:10px 8px; border-bottom:1px solid var(--border);}
+th{color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.03em;}
+tr:hover td{background:rgba(245,246,242,.02);}
+.badge-dot{width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:6px;}
+
+/* ---------- Login ---------- */
+#loginScreen{
+  min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(124,143,69,.12), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(22,48,94,.5), transparent 45%),
+    var(--black);
+}
+.login-box{
+  width:100%; max-width:420px; background:var(--navy-2); border:1px solid rgba(245,246,242,.08);
+  border-radius:18px; padding:34px 30px; box-shadow:var(--shadow);
+}
+.login-logo{display:flex; align-items:center; gap:10px; margin-bottom:6px;}
+.logo-mark{
+  width:42px; height:42px; border-radius:10px; background:linear-gradient(145deg,var(--army),var(--army-dark));
+  display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--white); font-family:'Sora';
+  flex-shrink:0;
+}
+.brand{font-size:16px; font-weight:700; line-height:1.15; color:var(--white);}
+.brand small{display:block; font-size:11px; font-weight:500; color:var(--muted); letter-spacing:.04em;}
+.login-tabs{display:flex; gap:6px; margin:22px 0 18px; background:rgba(245,246,242,.05); padding:4px; border-radius:11px;}
+.login-tab{flex:1; text-align:center; padding:9px 4px; border-radius:8px; background:none; border:none; color:var(--muted); font-weight:600; font-size:13px;}
+.login-tab.active{background:var(--army); color:var(--white);}
+.login-hint{font-size:11.5px; color:var(--muted); background:rgba(245,246,242,.04); border:1px dashed var(--border); padding:8px 10px; border-radius:8px; margin-bottom:16px; line-height:1.5;}
+.login-error{color:#e6857c; font-size:12.5px; margin:-6px 0 12px; display:none;}
+.ussd-link{display:block; text-align:center; margin-top:16px; font-size:12.5px; color:var(--army-light); text-decoration:none;}
+
+/* ---------- App shell ---------- */
+#appShell{display:none; min-height:100vh; flex-direction:column;}
+.topbar{
+  display:flex; align-items:center; justify-content:space-between; padding:14px 22px;
+  background:var(--navy-2); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50;
+}
+.topbar .login-logo{margin:0;}
+.topbar-right{display:flex; align-items:center; gap:10px;}
+.icon-btn{
+  width:38px; height:38px; border-radius:10px; background:rgba(245,246,242,.06); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center; font-size:17px; position:relative; color:var(--text);
+}
+.notif-count{
+  position:absolute; top:-4px; right:-4px; background:var(--danger); color:#fff; font-size:10px; font-weight:700;
+  min-width:16px; height:16px; border-radius:99px; display:flex; align-items:center; justify-content:center; padding:0 3px;
+}
+main{flex:1; padding:22px; max-width:1180px; margin:0 auto; width:100%;}
+.page-title{font-size:22px; font-weight:800; margin-bottom:4px;}
+.page-sub{color:var(--muted); font-size:13.5px; margin-bottom:20px;}
+.section{margin-bottom:26px;}
+.section-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;}
+.section-head h3{font-size:15px; font-weight:700;}
+
+/* slide menu */
+.menu-overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:200; display:none;
+}
+.menu-overlay.show{display:block;}
+.slide-menu{
+  position:fixed; top:0; right:0; height:100%; width:290px; background:var(--panel);
+  border-left:1px solid var(--border); z-index:201; transform:translateX(100%); transition:transform .25s ease;
+  display:flex; flex-direction:column; padding:20px;
+}
+.slide-menu.show{transform:translateX(0);}
+.menu-profile{display:flex; align-items:center; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:14px;}
+.avatar{
+  width:52px; height:52px; border-radius:50%; object-fit:cover; background:var(--army);
+  display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:17px; flex-shrink:0;
+}
+.menu-profile-name{font-weight:700; font-size:14.5px;}
+.menu-profile-id{color:var(--muted); font-size:12px;}
+.menu-item{
+  display:flex; align-items:center; gap:12px; padding:12px 10px; border-radius:9px; background:none; border:none;
+  color:var(--text); font-size:14px; text-align:left; width:100%; font-weight:500;
+}
+.menu-item:hover{background:rgba(245,246,242,.06);}
+.menu-item.active-item{background:var(--army); color:#fff;}
+.menu-footer{margin-top:auto; padding-top:14px; border-top:1px solid var(--border);}
+.theme-switch{display:flex; align-items:center; justify-content:space-between; padding:8px 10px;}
+.switch{width:42px; height:23px; background:var(--army-dark); border-radius:99px; position:relative; border:none; flex-shrink:0;}
+.switch::after{content:''; position:absolute; width:17px; height:17px; background:#fff; border-radius:50%; top:3px; left:3px; transition:.2s;}
+.switch.on{background:var(--army);}
+.switch.on::after{left:22px;}
+
+/* dashboard cards */
+.stat-card{padding:18px;}
+.stat-label{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; font-weight:600;}
+.stat-value{font-size:24px; font-weight:800; margin-top:6px;}
+.stat-sub{font-size:11.5px; color:var(--army-light); margin-top:4px;}
+.range-tabs{display:flex; gap:6px;}
+.range-tab{padding:6px 12px; border-radius:8px; background:rgba(245,246,242,.05); border:1px solid var(--border); color:var(--muted); font-size:12.5px; font-weight:600;}
+.range-tab.active{background:var(--army); color:#fff; border-color:var(--army);}
+
+.cat-card{display:flex; flex-direction:column; gap:2px;}
+.cat-icon{width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:16px; margin-bottom:8px;}
+.cat-deposits .cat-icon{background:rgba(124,143,69,.18); color:var(--army-light);}
+.cat-withdrawals .cat-icon{background:rgba(164,66,58,.18); color:#d97066;}
+.cat-loans .cat-icon{background:rgba(212,160,23,.18); color:#e8b93a;}
+.cat-shares .cat-icon{background:rgba(41,98,153,.25); color:#6fa8dc;}
+
+canvas{width:100%; display:block;}
+.chart-box{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:16px;}
+
+/* notif dropdown */
+.notif-panel{
+  position:absolute; right:20px; top:60px; width:320px; max-height:420px; overflow-y:auto;
+  background:var(--panel); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow);
+  display:none; z-index:120;
+}
+.notif-panel.show{display:block;}
+.notif-item{padding:12px 14px; border-bottom:1px solid var(--border); font-size:13px;}
+.notif-item .t{font-weight:700; margin-bottom:2px;}
+.notif-item .m{color:var(--muted); font-size:12px;}
+.notif-item .d{color:var(--muted); font-size:10.5px; margin-top:4px;}
+.notif-empty{padding:26px; text-align:center; color:var(--muted); font-size:13px;}
+
+/* footer / contact (member only) */
+.contact-section{
+  margin-top:30px; min-height:220px; border-radius:var(--radius); background:var(--panel);
+  border:1px solid var(--border); display:grid; grid-template-columns:1fr 60px 1fr; padding:26px 30px;
+}
+.contact-left{padding-right:0; display:flex; flex-direction:column;}
+.contact-right{padding-left:0; display:flex; flex-direction:column;}
+.contact-mid{border-left:1px dashed var(--border);}
+.contact-bigmark{
+  width:64px; height:64px; border-radius:14px; background:linear-gradient(145deg,var(--army),var(--army-dark));
+  display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff; font-family:'Sora'; font-size:20px; margin-bottom:14px;
+}
+.contact-tagline{font-size:13.5px; line-height:1.65; color:var(--muted); max-width:340px;}
+.contact-tagline b{color:var(--text);}
+.social-row{display:flex; gap:10px; margin-top:auto; padding-top:18px;}
+.social-icon-box{
+  width:38px; height:38px; border-radius:9px; display:flex; align-items:center; justify-content:center;
+  text-decoration:none; flex-shrink:0;
+}
+.social-icon-box svg{width:20px; height:20px;}
+.get-in-touch-h{font-size:19px; font-weight:800; letter-spacing:.04em; margin-bottom:14px; text-align:right;}
+.contact-info-list{display:flex; flex-direction:column; gap:12px; align-items:flex-end;}
+.contact-info-item{display:flex; align-items:center; gap:10px; font-size:13.5px; text-decoration:none; color:var(--text); flex-direction:row-reverse; text-align:right;}
+.contact-info-item .ico-box{
+  width:32px; height:32px; border-radius:8px; background:rgba(245,246,242,.06); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.contact-info-item .ico-box svg{width:17px; height:17px;}
+@media(max-width:760px){
+  .contact-section{grid-template-columns:1fr; gap:20px; min-height:0;}
+  .contact-mid{display:none;}
+  .contact-right{align-items:flex-start;}
+  .get-in-touch-h{text-align:left;}
+  .contact-info-list{align-items:flex-start;}
+  .contact-info-item{flex-direction:row; text-align:left;}
+}
+
+/* modal */
+.modal-overlay{position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; align-items:center; justify-content:center; z-index:300; padding:16px;}
+.modal-overlay.show{display:flex;}
+.modal-box{background:var(--panel); border-radius:16px; padding:26px; width:100%; max-width:440px; border:1px solid var(--border); max-height:90vh; overflow-y:auto;}
+.modal-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;}
+.modal-head h3{font-size:16px;}
+.close-x{background:none; border:none; color:var(--muted); font-size:20px;}
+
+/* toast */
+#toastHost{position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:500; display:flex; flex-direction:column; gap:8px; align-items:center;}
+.toast{background:var(--panel-2); border:1px solid var(--border); color:var(--text); padding:11px 18px; border-radius:10px; font-size:13.5px; box-shadow:var(--shadow); animation:toastin .2s ease;}
+@keyframes toastin{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+/* USSD */
+.ussd-phone{
+  width:260px; margin:0 auto; background:#111; border-radius:26px; padding:16px 12px; border:6px solid #222;
+}
+.ussd-screen{background:#c8d9b8; color:#111; font-family:monospace; border-radius:6px; padding:12px; min-height:220px; font-size:12.5px; white-space:pre-wrap; line-height:1.6;}
+.ussd-input{width:100%; margin-top:10px; padding:9px; border-radius:6px; border:none; font-family:monospace;}
+
+.small-note{font-size:11.5px; color:var(--muted); line-height:1.5;}
+.flex-between{display:flex; justify-content:space-between; align-items:center;}
+.gap8{display:flex; gap:8px; flex-wrap:wrap;}
+.txt-good{color:var(--army-light);} .txt-bad{color:#d97066;}
+.empty-state{padding:30px; text-align:center; color:var(--muted); font-size:13.5px;}
+.upload-avatar-btn{font-size:11.5px; color:var(--army-light); background:none; border:none; text-decoration:underline; margin-top:6px;}
+.proto-banner{
+  font-size:11px; text-align:center; color:var(--muted); padding:8px; background:rgba(245,246,242,.03);
+  border-bottom:1px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<div class="proto-banner">Busega Market Leaders &amp; Vendors SACCO — client-side demo build. Data is stored only in this browser (localStorage). See the note at the end of setup before using it for real member funds.</div>
+
+<!-- ================= LOGIN ================= -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="logo-mark">BM</div>
+      <div class="brand">Busega Market<br><small>LEADERS &amp; VENDORS SACCO</small></div>
+    </div>
+
+    <div class="login-tabs" id="loginTabs">
+      <button class="login-tab active" data-role="member">Member</button>
+      <button class="login-tab" data-role="mobiliser">Mobiliser</button>
+      <button class="login-tab" data-role="admin">Admin</button>
+    </div>
+
+    <div class="login-hint" id="loginHint">Default member login — ID: M-0001 · Password: member123</div>
+
+    <form id="loginForm">
+      <div class="field">
+        <label id="idLabel">Member ID</label>
+        <input type="text" id="loginId" placeholder="e.g. M-0001" autocomplete="off" required>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="loginPw" placeholder="Password" required>
+          <button type="button" class="pw-toggle" data-target="loginPw">👁</button>
+        </div>
+      </div>
+      <div class="login-error" id="loginError">Incorrect ID or password. Please try again.</div>
+      <button class="btn btn-primary" style="width:100%; justify-content:center;" type="submit">Sign in</button>
+    </form>
+    <a href="#" class="ussd-link" id="openUssd">Or dial *213# — try the USSD menu</a>
+  </div>
+</div>
+
+<!-- ================= APP SHELL ================= -->
+<div id="appShell">
+  <div class="topbar">
+    <div class="login-logo">
+      <div class="logo-mark">BM</div>
+      <div class="brand" id="topBrand">Busega Market<br><small>SACCO</small></div>
+    </div>
+    <div class="topbar-right">
+      <button class="icon-btn" id="notifBtn">🔔<span class="notif-count hidden" id="notifCount">0</span></button>
+      <button class="icon-btn" id="menuBtn">☰</button>
+    </div>
+  </div>
+
+  <div class="notif-panel" id="notifPanel"></div>
+
+  <main id="mainArea"></main>
+</div>
+
+<!-- slide menu -->
+<div class="menu-overlay" id="menuOverlay"></div>
+<div class="slide-menu" id="slideMenu">
+  <div class="menu-profile">
+    <div class="avatar" id="menuAvatar">?</div>
+    <div>
+      <div class="menu-profile-name" id="menuProfileName">—</div>
+      <div class="menu-profile-id" id="menuProfileId">—</div>
+    </div>
+  </div>
+  <div id="menuItems"></div>
+  <div class="menu-footer">
+    <div class="theme-switch">
+      <span style="font-size:13px;">Dark mode</span>
+      <button class="switch on" id="themeSwitch"></button>
+    </div>
+    <button class="menu-item" id="logoutBtn">🚪 &nbsp;Log out</button>
+  </div>
+</div>
+
+<!-- generic modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<!-- USSD modal -->
+<div class="modal-overlay" id="ussdOverlay">
+  <div class="modal-box" style="max-width:300px; text-align:center;">
+    <div class="modal-head"><h3>*213# Menu</h3><button class="close-x" id="closeUssd">✕</button></div>
+    <div class="ussd-phone">
+      <div class="ussd-screen" id="ussdScreen">Connecting to *213#...</div>
+      <input class="ussd-input" id="ussdInput" placeholder="Type reply, press Enter">
+    </div>
+    <p class="small-note" style="margin-top:10px;">Simulation only — try Member ID M-0001 / password member123.</p>
+  </div>
+</div>
+
+<div id="toastHost"></div>
+
+<script>
+/* =========================================================
+   BUSEGA MARKET LEADERS & VENDORS SACCO — demo application
+   Single-file prototype. All data lives in localStorage.
+   ========================================================= */
+
+const DB_KEY = 'busega_sacco_db_v1';
+const SESSION_KEY = 'busega_sacco_session_v1';
+
+const ICONS = {
+  deposit:'💰', withdrawal:'🏧', loan:'🏦', repayment:'🔁', share:'📈',
+  approve:'✅', reject:'⛔', admin:'🛡️', mobiliser:'🧑‍💼'
+};
+
+function uid(prefix){ return prefix + '-' + Math.random().toString(36).slice(2,8).toUpperCase(); }
+function todayISO(){ return new Date().toISOString(); }
+function fmtDate(iso){ const d=new Date(iso); return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) + ' ' + d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); }
+function ugx(n){ return 'UGX ' + Number(n||0).toLocaleString('en-UG'); }
+
+/* ---------------- seed / persistence ---------------- */
+function seedDB(){
+  const now = Date.now();
+  const day = 86400000;
+  const members = [
+    { id:'M-0001', password:'member123', name:'Hannah Cloe Jairah', phone:'+256772000001', email:'hannah.jairah@example.com', avatar:'', balance:0, joined:new Date(now-90*day).toISOString(), status:'active' },
+    { id:'M-0002', password:'member123', name:'Sseguya Mustafah', phone:'+256772000002', email:'sseguya.mustafah@example.com', avatar:'', balance:0, joined:new Date(now-70*day).toISOString(), status:'active' },
+    { id:'M-0003', password:'member123', name:'Kalyesubula Sunday', phone:'+256772000003', email:'kalyesubula.sunday@example.com', avatar:'', balance:0, joined:new Date(now-45*day).toISOString(), status:'active' },
+    { id:'M-0004', password:'member123', name:'Musubo George', phone:'+256772000004', email:'musubo.george@example.com', avatar:'', balance:0, joined:new Date(now-20*day).toISOString(), status:'active' }
+  ];
+  const db = {
+    admin:{ id:'ADMIN', password:'admin123', name:'Ssemanda Mike', phone:'+256700000000', email:'admin@busegasacco.ug', avatar:'' },
+    mobiliser:{ id:'MOB-9258-2026', password:'#Walt9258$', name:'Katongole Derrick', phone:'+256700000001', email:'mobiliser@busegasacco.ug', avatar:'' },
+    members, transactions:[], loans:[], notifications:[], nextMemberSeq:5
+  };
+  // seed some transactions/history so charts + overview aren't empty
+  const seedTx = [
+    ['M-0001','deposit',50000,80],['M-0001','deposit',30000,60],['M-0001','share',10000,55],
+    ['M-0001','withdrawal',15000,40],['M-0001','deposit',40000,20],['M-0001','deposit',25000,3],
+    ['M-0002','deposit',70000,50],['M-0002','withdrawal',20000,30],['M-0002','deposit',35000,5],
+    ['M-0003','deposit',20000,25],['M-0003','share',5000,10],['M-0003','deposit',15000,2],
+    ['M-0004','deposit',18000,15],['M-0004','deposit',12000,6],['M-0004','share',4000,1]
+  ];
+  seedTx.forEach(([memberId,type,amount,daysAgo])=>{
+    const tx = { id:uid('TX'), memberId, type, amount, note:'Initial seed record', date:new Date(now-daysAgo*day).toISOString(), by:'mobiliser' };
+    db.transactions.push(tx);
+    const m = db.members.find(x=>x.id===memberId);
+    if(type==='withdrawal') m.balance -= amount; else m.balance += amount;
+  });
+  db.loans.push({ id:uid('LN'), memberId:'M-0002', amount:100000, purpose:'Stock restock for stall', status:'pending', date:new Date(now-2*day).toISOString() });
+  localStorage.setItem(DB_KEY, JSON.stringify(db));
+  return db;
+}
+function loadDB(){
+  const raw = localStorage.getItem(DB_KEY);
+  if(!raw) return seedDB();
+  try{ return JSON.parse(raw); }catch(e){ return seedDB(); }
+}
+function saveDB(db){ localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+let DB = loadDB();
+
+function getSession(){ try{ return JSON.parse(sessionStorage.getItem(SESSION_KEY)); }catch(e){ return null; } }
+function setSession(s){ sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); }
+function clearSession(){ sessionStorage.removeItem(SESSION_KEY); }
+
+/* ---------------- sound notifications (Web Audio API) ---------------- */
+let audioCtx;
+function tone(freqs, dur=0.14){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    let t = audioCtx.currentTime;
+    freqs.forEach((f,i)=>{
+      const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+      o.type='sine'; o.frequency.value=f; o.connect(g); g.connect(audioCtx.destination);
+      g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.12, t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, t+dur);
+      o.start(t); o.stop(t+dur+0.02); t += dur*0.55;
+    });
+  }catch(e){/* audio unsupported */}
+}
+const SOUNDS = {
+  deposit:()=>tone([660,880]),
+  withdrawal:()=>tone([520,390]),
+  loan:()=>tone([500,700,900]),
+  repayment:()=>tone([700,760]),
+  share:()=>tone([600,900,1200]),
+  approve:()=>tone([700,900,1100]),
+  reject:()=>tone([420,320]),
+  generic:()=>tone([750])
+};
+
+/* ---------------- toast ---------------- */
+function toast(msg){
+  const host = document.getElementById('toastHost');
+  const el = document.createElement('div'); el.className='toast'; el.textContent=msg;
+  host.appendChild(el); setTimeout(()=>el.remove(), 3200);
+}
+
+/* ---------------- notifications ---------------- */
+function pushNotification({ to, title, message, kind }){
+  DB.notifications.unshift({ id:uid('N'), to, title, message, kind, date:todayISO(), read:false });
+  saveDB(DB);
+  const session = getSession();
+  if(session && session.id===to){ (SOUNDS[kind]||SOUNDS.generic)(); renderNotifBadge(); }
+}
+function renderNotifBadge(){
+  const session = getSession(); if(!session) return;
+  const count = DB.notifications.filter(n=>n.to===session.id && !n.read).length;
+  const badge = document.getElementById('notifCount');
+  if(count>0){ badge.textContent=count; badge.classList.remove('hidden'); } else { badge.classList.add('hidden'); }
+}
+function renderNotifPanel(){
+  const session = getSession(); if(!session) return;
+  const list = DB.notifications.filter(n=>n.to===session.id).slice(0,25);
+  const panel = document.getElementById('notifPanel');
+  if(!list.length){ panel.innerHTML = '<div class="notif-empty">No notifications yet.</div>'; return; }
+  panel.innerHTML = list.map(n=>`
+    <div class="notif-item">
+      <div class="t">${n.title}</div>
+      <div class="m">${n.message}</div>
+      <div class="d">${fmtDate(n.date)}</div>
+    </div>`).join('');
+}
+
+/* ---------------- login screen logic ---------------- */
+let activeRole = 'member';
+const roleHints = {
+  member:'Default member login — ID: M-0001 · Password: member123',
+  mobiliser:'Mobiliser login — ID: MOB-9258-2026 · Password: #Walt9258$',
+  admin:'Admin login — ID: ADMIN · Password: admin123'
+};
+const idLabels = { member:'Member ID', mobiliser:'Mobiliser ID', admin:'Admin ID' };
+
+document.querySelectorAll('.login-tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.login-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    activeRole = tab.dataset.role;
+    document.getElementById('loginHint').textContent = roleHints[activeRole];
+    document.getElementById('idLabel').textContent = idLabels[activeRole];
+    document.getElementById('loginError').style.display='none';
+  });
+});
+
+document.querySelectorAll('.pw-toggle').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const target = document.getElementById(btn.dataset.target);
+    target.type = target.type === 'password' ? 'text' : 'password';
+    btn.textContent = target.type === 'password' ? '👁' : '🙈';
+  });
+});
+
+document.getElementById('loginForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const id = document.getElementById('loginId').value.trim();
+  const pw = document.getElementById('loginPw').value;
+  let ok=false;
+  if(activeRole==='admin' && DB.admin.id.toLowerCase()===id.toLowerCase() && DB.admin.password===pw) ok=true;
+  if(activeRole==='mobiliser' && DB.mobiliser.id.toLowerCase()===id.toLowerCase() && DB.mobiliser.password===pw) ok=true;
+  let member=null;
+  if(activeRole==='member'){
+    member = DB.members.find(m=>m.id.toLowerCase()===id.toLowerCase() && m.password===pw);
+    if(member) ok=true;
+  }
+  if(!ok){ document.getElementById('loginError').style.display='block'; return; }
+  setSession({ role:activeRole, id: activeRole==='admin'?DB.admin.id:(activeRole==='mobiliser'?DB.mobiliser.id:member.id) });
+  enterApp();
+});
+
+/* ---------------- app shell / routing ---------------- */
+let currentView = 'dashboard';
+
+function enterApp(){
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('appShell').style.display='flex';
+  const theme = localStorage.getItem('busega_theme') || 'dark';
+  applyTheme(theme);
+  const session = getSession();
+  currentView = session.role==='member' ? 'dashboard' : 'overview';
+  buildMenu();
+  renderTopBrand();
+  renderView();
+  renderNotifBadge();
+}
+
+function renderTopBrand(){
+  const session = getSession();
+  const label = session.role==='admin' ? 'ADMIN PORTAL' : session.role==='mobiliser' ? 'MOBILISER PORTAL' : 'MEMBER PORTAL';
+  document.getElementById('topBrand').innerHTML = `Busega Market<br><small>${label}</small>`;
+}
+
+function applyTheme(mode){
+  document.body.classList.toggle('light', mode==='light');
+  localStorage.setItem('busega_theme', mode);
+  document.getElementById('themeSwitch').classList.toggle('on', mode==='dark');
+}
+document.getElementById('themeSwitch').addEventListener('click', ()=>{
+  const isDark = document.getElementById('themeSwitch').classList.contains('on');
+  applyTheme(isDark ? 'light' : 'dark');
+});
+
+document.getElementById('logoutBtn').addEventListener('click', ()=>{
+  clearSession();
+  closeMenu();
+  document.getElementById('appShell').style.display='none';
+  document.getElementById('loginScreen').style.display='flex';
+  document.getElementById('loginForm').reset();
+});
+
+/* menu (hamburger) */
+function buildMenu(){
+  const session = getSession();
+  const menus = {
+    member:[
+      ['dashboard','📊','Dashboard'],
+      ['transactions','🧾','Transactions'],
+      ['growth','📈','Growth Graph'],
+      ['pendingLoans','⏳','Pending Loan Transactions'],
+      ['history','🕘','History'],
+      ['profile','👤','Profile & Password'],
+      ['settings','⚙️','Settings']
+    ],
+    mobiliser:[
+      ['overview','📊','Overview'],
+      ['members','👥','Manage Members'],
+      ['dailyTx','🧾','Daily Transactions'],
+      ['profile','👤','Profile'],
+      ['settings','⚙️','Settings']
+    ],
+    admin:[
+      ['overview','📊','Overview'],
+      ['members','👥','Members Available'],
+      ['loans','🏦','Loans & Requests'],
+      ['profile','👤','Profile Details'],
+      ['settings','⚙️','Settings']
+    ]
+  };
+  const items = menus[session.role];
+  document.getElementById('menuItems').innerHTML = items.map(([key,icon,label])=>
+    `<button class="menu-item" data-view="${key}">${icon}&nbsp; ${label}</button>`
+  ).join('');
+  document.querySelectorAll('#menuItems .menu-item').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ currentView = btn.dataset.view; renderView(); closeMenu(); });
+  });
+  // profile block in menu
+  const person = session.role==='admin'?DB.admin: session.role==='mobiliser'?DB.mobiliser: DB.members.find(m=>m.id===session.id);
+  document.getElementById('menuProfileName').textContent = person.name;
+  document.getElementById('menuProfileId').textContent = person.id;
+  document.getElementById('menuAvatar').innerHTML = person.avatar ? `<img src="${person.avatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">` : person.name.split(' ').map(w=>w[0]).slice(0,2).join('');
+}
+function openMenu(){
+  document.getElementById('menuOverlay').classList.add('show');
+  document.getElementById('slideMenu').classList.add('show');
+  highlightMenu();
+}
+function closeMenu(){
+  document.getElementById('menuOverlay').classList.remove('show');
+  document.getElementById('slideMenu').classList.remove('show');
+}
+function highlightMenu(){
+  document.querySelectorAll('#menuItems .menu-item').forEach(b=>b.classList.toggle('active-item', b.dataset.view===currentView));
+}
+document.getElementById('menuBtn').addEventListener('click', openMenu);
+document.getElementById('menuOverlay').addEventListener('click', closeMenu);
+
+/* notifications button */
+document.getElementById('notifBtn').addEventListener('click', ()=>{
+  const panel = document.getElementById('notifPanel');
+  panel.classList.toggle('show');
+  if(panel.classList.contains('show')){
+    renderNotifPanel();
+    const session = getSession();
+    DB.notifications.forEach(n=>{ if(n.to===session.id) n.read=true; });
+    saveDB(DB); renderNotifBadge();
+  }
+});
+document.addEventListener('click', (e)=>{
+  const panel = document.getElementById('notifPanel'), btn = document.getElementById('notifBtn');
+  if(panel.classList.contains('show') && !panel.contains(e.target) && !btn.contains(e.target)) panel.classList.remove('show');
+});
+
+/* ---------------- modal helper ---------------- */
+function openModal(html){
+  document.getElementById('modalBox').innerHTML = html + '<div style="text-align:right;margin-top:10px;"><button class="btn btn-outline btn-sm" id="modalCloseBtn">Close</button></div>';
+  document.getElementById('modalOverlay').classList.add('show');
+  document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+}
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('show'); }
+document.getElementById('modalOverlay').addEventListener('click', e=>{ if(e.target.id==='modalOverlay') closeModal(); });
+
+/* ================= VIEW ROUTER ================= */
+function renderView(){
+  const session = getSession();
+  highlightMenu();
+  const main = document.getElementById('mainArea');
+  if(session.role==='member') main.innerHTML = memberView(currentView, session);
+  if(session.role==='mobiliser') main.innerHTML = mobiliserView(currentView, session);
+  if(session.role==='admin') main.innerHTML = adminView(currentView, session);
+  attachViewHandlers(session);
+}
+
+/* ============ MEMBER PORTAL ============ */
+function getMember(id){ return DB.members.find(m=>m.id===id); }
+function memberTx(id){ return DB.transactions.filter(t=>t.memberId===id).sort((a,b)=>new Date(b.date)-new Date(a.date)); }
+
+function categoryTotals(memberId){
+  const tx = memberTx(memberId);
+  const totals = { deposit:0, withdrawal:0, loan:0, share:0 };
+  tx.forEach(t=>{ if(totals[t.type]!==undefined) totals[t.type]+=t.amount; });
+  return totals;
+}
+
+function memberView(view, session){
+  const m = getMember(session.id);
+  if(view==='dashboard') return memberDashboard(m);
+  if(view==='transactions') return memberTransactions(m);
+  if(view==='growth') return memberGrowth(m);
+  if(view==='pendingLoans') return memberPendingLoans(m);
+  if(view==='history') return memberHistory(m);
+  if(view==='profile') return memberProfile(m);
+  if(view==='settings') return memberSettings(m);
+  return '';
+}
+
+function contactFooter(){
+  return `
+  <div class="contact-section">
+    <div class="contact-left">
+      <div class="contact-bigmark">BM</div>
+      <p class="contact-tagline"><b>Busega Market Leaders &amp; Vendors SACCO</b> — a saving culture built by market vendors, for market vendors. Every deposit you make today grows into capital you can borrow against tomorrow. Save small, save often, and build a safety net your business can lean on.</p>
+      <div class="social-row">
+        <a class="social-icon-box" style="background:#1877F2" href="https://facebook.com/busegamarketsacco" target="_blank" rel="noopener" title="Facebook">${svgFacebook()}</a>
+        <a class="social-icon-box" style="background:#000" href="https://x.com/busegamarketsacco" target="_blank" rel="noopener" title="X">${svgX()}</a>
+        <a class="social-icon-box" style="background:#0A66C2" href="https://linkedin.com/company/busegamarketsacco" target="_blank" rel="noopener" title="LinkedIn">${svgLinkedin()}</a>
+        <a class="social-icon-box" style="background:#25D366" href="https://wa.me/256772000000" target="_blank" rel="noopener" title="WhatsApp">${svgWhatsapp()}</a>
+        <a class="social-icon-box" style="background:radial-gradient(circle at 30% 107%,#fdf497,#fd5949 45%,#d6249f 60%,#285AEB 90%)" href="https://instagram.com/busegamarketsacco" target="_blank" rel="noopener" title="Instagram">${svgInstagram()}</a>
+        <a class="social-icon-box" style="background:#000" href="https://tiktok.com/@busegamarketsacco" target="_blank" rel="noopener" title="TikTok">${svgTiktok()}</a>
+      </div>
+    </div>
+    <div class="contact-mid"></div>
+    <div class="contact-right">
+      <div class="get-in-touch-h">GET IN TOUCH</div>
+      <div class="contact-info-list">
+        <a class="contact-info-item" href="https://maps.google.com/?q=Busega+Market+Kampala" target="_blank" rel="noopener"><span class="ico-box">${svgPin()}</span> Busega Market, Kampala, Uganda</a>
+        <a class="contact-info-item" href="tel:+256700000000"><span class="ico-box">${svgPhone()}</span> +256 700 000 000</a>
+        <a class="contact-info-item" href="mailto:support@busegasacco.ug"><span class="ico-box">${svgEmail()}</span> support@busegasacco.ug</a>
+        <div class="contact-info-item"><span class="ico-box">${svgClock()}</span> Weekdays · 7:00am – 8:00pm</div>
+      </div>
+    </div>
+  </div>`;
+}
+function svgPhone(){ return `<svg viewBox="0 0 24 24" fill="#4caf50"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1.1L6.6 10.8z"/></svg>` }
+function svgWhatsapp(){ return `<svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 00-8.7 14.9L2 22l5.3-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-1.4-.7-2.3-1.3-3.2-2.9-.2-.3.2-.3.6-1 0-.2 0-.4-.1-.5-.1-.1-.5-1.3-.7-1.7-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.2-1 1-1 2.3s1 2.7 1.1 2.9c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg>` }
+function svgEmail(){ return `<svg viewBox="0 0 24 24" fill="#e0a030"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v.4l8 5.6 8-5.6V6H4zm16 2.2l-7.5 5.3a1 1 0 01-1 0L4 8.2V18h16V8.2z"/></svg>` }
+function svgInstagram(){ return `<svg viewBox="0 0 24 24"><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="15%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><path fill="url(#ig)" d="M12 2c-2.7 0-3.1 0-4.1.1-1.1.1-1.8.2-2.5.5-.7.3-1.2.6-1.8 1.2C3 4.4 2.7 4.9 2.4 5.6c-.3.7-.4 1.4-.5 2.5C1.8 9.1 1.8 9.5 1.8 12.2s0 3.1.1 4.1c.1 1.1.2 1.8.5 2.5.3.7.6 1.2 1.2 1.8.6.6 1.1.9 1.8 1.2.7.3 1.4.4 2.5.5 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c1.1-.1 1.8-.2 2.5-.5.7-.3 1.2-.6 1.8-1.2.6-.6.9-1.1 1.2-1.8.3-.7.4-1.4.5-2.5.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.1-1.1-.2-1.8-.5-2.5-.3-.7-.6-1.2-1.2-1.8C19.6 3 19.1 2.7 18.4 2.4c-.7-.3-1.4-.4-2.5-.5C14.9 1.8 14.5 1.8 12 2zm0 1.8c2.6 0 2.9 0 4 .1.9.1 1.5.2 1.8.4.5.2.8.4 1.1.7.3.3.5.6.7 1.1.2.3.3.9.4 1.8.1 1.1.1 1.4.1 4s0 2.9-.1 4c-.1.9-.2 1.5-.4 1.8-.2.5-.4.8-.7 1.1-.3.3-.6.5-1.1.7-.3.2-.9.3-1.8.4-1.1.1-1.4.1-4 .1s-2.9 0-4-.1c-.9-.1-1.5-.2-1.8-.4-.5-.2-.8-.4-1.1-.7-.3-.3-.5-.6-.7-1.1-.2-.3-.3-.9-.4-1.8-.1-1.1-.1-1.4-.1-4s0-2.9.1-4c.1-.9.2-1.5.4-1.8.2-.5.4-.8.7-1.1.3-.3.6-.5 1.1-.7.3-.2.9-.3 1.8-.4 1.1-.1 1.4-.1 4-.1zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm5.2-8.4a1.2 1.2 0 11-2.4 0 1.2 1.2 0 012.4 0z"/></svg>` }
+function svgTiktok(){ return `<svg viewBox="0 0 24 24"><path fill="#25F4EE" d="M16.6 5.2c-.9-.8-1.4-1.9-1.5-3.2h-3v13.4c0 1.5-1.2 2.7-2.7 2.7-1.5 0-2.7-1.2-2.7-2.7s1.2-2.7 2.7-2.7c.3 0 .5 0 .8.1V9.6c-.3 0-.5-.1-.8-.1-3.2 0-5.7 2.6-5.7 5.7S6.2 21 9.4 21s5.7-2.6 5.7-5.7V8.9c1.2.9 2.7 1.4 4.3 1.4V7.3c-1 0-1.9-.3-2.8-.9z"/><path fill="#FE2C55" d="M15.3 4.1c-.1-1 0-1 0-1h-3v13.4c0 1.5-1.2 2.7-2.7 2.7-1 0-1.9-.6-2.4-1.4a2.7 2.7 0 004.4 2.1c.6-.5 1-1.3 1-2.1V2.5" opacity=".001"/><path fill="#000" d="M15.1 2h-3v13.4c0 1.5-1.2 2.7-2.7 2.7s-2.7-1.2-2.7-2.7 1.2-2.7 2.7-2.7c.3 0 .5 0 .8.1V9.6c-.3 0-.5-.1-.8-.1-3.2 0-5.7 2.6-5.7 5.7S6.2 21 9.4 21s5.7-2.6 5.7-5.7V8.9c1.2.9 2.7 1.4 4.3 1.4V7.2c-1.7 0-3.2-.9-4-2.2-.4-.7-.6-1.6-.6-2.6z" opacity=".08"/></svg>` }
+function svgFacebook(){ return `<svg viewBox="0 0 24 24" fill="#fff"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.4c0-.9.2-1.5 1.5-1.5H16.6V4.2C16.3 4.2 15.3 4 14.2 4c-2.3 0-3.9 1.4-3.9 4v2.4H7.7v3h2.6V21h3.2z"/></svg>` }
+function svgX(){ return `<svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 3h3l-6.6 7.5L21.5 21h-6.1l-4.8-6.3L4.9 21H1.9l7.1-8L1.5 3h6.3l4.3 5.8L17.5 3zm-1.1 16h1.7L7.7 5H5.9l10.5 14z"/></svg>` }
+function svgLinkedin(){ return `<svg viewBox="0 0 24 24" fill="#fff"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.9-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4V9z"/></svg>` }
+function svgPin(){ return `<svg viewBox="0 0 24 24" fill="#d97066"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>` }
+function svgClock(){ return `<svg viewBox="0 0 24 24" fill="#7c8f45"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16zm.5-13H11v6l5.2 3.1.8-1.3-4.5-2.7V7z"/></svg>` }
+
+function memberDashboard(m){
+  const cats = categoryTotals(m.id);
+  const pendingLoans = DB.loans.filter(l=>l.memberId===m.id && l.status==='pending');
+  return `
+  <div class="page-title">Welcome back, ${m.name.split(' ')[0]}</div>
+  <div class="page-sub">Member ID ${m.id} · Account overview</div>
+
+  <div class="grid grid-3 section">
+    <div class="card stat-card">
+      <div class="stat-label">Account balance</div>
+      <div class="stat-value">${ugx(m.balance)}</div>
+      <div class="stat-sub">Updated by your mobiliser</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-label">Pending loan requests</div>
+      <div class="stat-value">${pendingLoans.length}</div>
+      <div class="stat-sub">${pendingLoans.length? 'Awaiting admin decision':'None right now'}</div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-label">Member since</div>
+      <div class="stat-value" style="font-size:16px;">${fmtDate(m.joined).split(',')[0]}</div>
+      <div class="stat-sub">Status: ${m.status}</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h3>Transactions by category</h3></div>
+    <div class="grid grid-4">
+      <div class="card cat-card cat-deposits"><div class="cat-icon">💰</div><div class="stat-label">Deposits</div><div class="stat-value" style="font-size:17px;">${ugx(cats.deposit)}</div></div>
+      <div class="card cat-card cat-withdrawals"><div class="cat-icon">🏧</div><div class="stat-label">Withdrawals</div><div class="stat-value" style="font-size:17px;">${ugx(cats.withdrawal)}</div></div>
+      <div class="card cat-card cat-loans"><div class="cat-icon">🏦</div><div class="stat-label">Loans</div><div class="stat-value" style="font-size:17px;">${ugx(cats.loan)}</div></div>
+      <div class="card cat-card cat-shares"><div class="cat-icon">📈</div><div class="stat-label">Shares</div><div class="stat-value" style="font-size:17px;">${ugx(cats.share)}</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h3>Request a loan</h3></div>
+    <div class="card">
+      <form id="loanRequestForm">
+        <div class="grid grid-2">
+          <div class="field"><label>Amount (UGX)</label><input type="number" min="1000" step="1000" id="loanAmount" required></div>
+          <div class="field"><label>Purpose</label><input type="text" id="loanPurpose" placeholder="e.g. Stock restock" required></div>
+        </div>
+        <button class="btn btn-primary" type="submit">Submit loan request</button>
+      </form>
+    </div>
+  </div>
+
+  ${contactFooter()}
+  `;
+}
+
+function memberTransactions(m){
+  const tx = memberTx(m.id);
+  return `
+  <div class="page-title">Transactions</div>
+  <div class="page-sub">All recorded activity on your account</div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Note</th><th>By</th></tr></thead>
+      <tbody>
+      ${tx.length? tx.map(t=>`
+        <tr><td>${fmtDate(t.date)}</td><td>${ICONS[t.type]||''} ${cap(t.type)}</td>
+        <td class="${t.type==='withdrawal'?'txt-bad':'txt-good'}">${t.type==='withdrawal'?'-':'+'}${ugx(t.amount)}</td>
+        <td>${t.note||'—'}</td><td>${cap(t.by||'system')}</td></tr>`).join('') :
+        `<tr><td colspan="5" class="empty-state">No transactions yet.</td></tr>`}
+      </tbody>
+    </table>
+  </div>
+  ${contactFooter()}
+  `;
+}
+
+function memberGrowth(m){
+  return `
+  <div class="page-title">Growth Graph</div>
+  <div class="page-sub">Your account balance over time</div>
+  <div class="chart-box"><canvas id="growthCanvas" height="260"></canvas></div>
+  ${contactFooter()}
+  `;
+}
+
+function memberPendingLoans(m){
+  const loans = DB.loans.filter(l=>l.memberId===m.id);
+  return `
+  <div class="page-title">Loan Requests</div>
+  <div class="page-sub">Track approvals and disbursements</div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Date</th><th>Amount</th><th>Purpose</th><th>Status</th></tr></thead>
+      <tbody>
+      ${loans.length? loans.map(l=>`
+        <tr><td>${fmtDate(l.date)}</td><td>${ugx(l.amount)}</td><td>${l.purpose}</td>
+        <td><span class="pill ${l.status}">${l.status}</span></td></tr>`).join('') :
+        `<tr><td colspan="4" class="empty-state">No loan requests yet.</td></tr>`}
+      </tbody>
+    </table>
+  </div>
+  ${contactFooter()}
+  `;
+}
+
+function memberHistory(m){
+  const events = [
+    ...memberTx(m.id).map(t=>({date:t.date, text:`${cap(t.type)} of ${ugx(t.amount)} recorded by ${cap(t.by||'system')}`})),
+    ...DB.loans.filter(l=>l.memberId===m.id).map(l=>({date:l.date, text:`Loan request of ${ugx(l.amount)} — ${l.status}`}))
+  ].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  return `
+  <div class="page-title">Account History</div>
+  <div class="page-sub">Full timeline of activity</div>
+  <div class="card">
+    ${events.length? events.map(e=>`
+      <div style="padding:10px 0; border-bottom:1px solid var(--border);">
+        <div style="font-size:13.5px;">${e.text}</div>
+        <div class="small-note">${fmtDate(e.date)}</div>
+      </div>`).join('') : `<div class="empty-state">Nothing to show yet.</div>`}
+  </div>
+  ${contactFooter()}
+  `;
+}
+
+function memberProfile(m){
+  return `
+  <div class="page-title">Profile</div>
+  <div class="page-sub">Manage your personal details and photo</div>
+  <div class="grid grid-2">
+    <div class="card" style="text-align:center;">
+      <div class="avatar" style="width:88px;height:88px;font-size:28px;margin:0 auto 10px;">
+        ${m.avatar? `<img src="${m.avatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">` : m.name.split(' ').map(w=>w[0]).slice(0,2).join('')}
+      </div>
+      <input type="file" id="avatarInput" accept="image/*" class="hidden">
+      <button class="upload-avatar-btn" id="avatarBtn">Change profile picture</button>
+      <div style="margin-top:14px; text-align:left;">
+        <div class="small-note">Name</div><div style="font-weight:700;">${m.name}</div>
+        <div class="small-note" style="margin-top:8px;">Member ID</div><div style="font-weight:700;">${m.id}</div>
+        <div class="small-note" style="margin-top:8px;">Phone</div><div style="font-weight:700;">${m.phone}</div>
+        <div class="small-note" style="margin-top:8px;">Email</div><div style="font-weight:700;">${m.email}</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:12px; font-size:15px;">Change password</h3>
+      <form id="pwForm">
+        <div class="field"><label>Current password</label>
+          <div class="pw-wrap"><input type="password" id="curPw" required><button type="button" class="pw-toggle" data-target="curPw">👁</button></div>
+        </div>
+        <div class="field"><label>New password</label>
+          <div class="pw-wrap"><input type="password" id="newPw" minlength="6" required><button type="button" class="pw-toggle" data-target="newPw">👁</button></div>
+        </div>
+        <div class="field"><label>Confirm new password</label>
+          <div class="pw-wrap"><input type="password" id="confPw" minlength="6" required><button type="button" class="pw-toggle" data-target="confPw">👁</button></div>
+        </div>
+        <button class="btn btn-primary" type="submit">Update password</button>
+      </form>
+    </div>
+  </div>
+  `;
+}
+
+function memberSettings(m){
+  return `
+  <div class="page-title">Settings</div>
+  <div class="page-sub">Preferences for your account</div>
+  <div class="card grid grid-2">
+    <div class="field"><label>Phone</label><input type="text" id="setPhone" value="${m.phone}"></div>
+    <div class="field"><label>Email</label><input type="text" id="setEmail" value="${m.email}"></div>
+  </div>
+  <button class="btn btn-primary" id="saveMemberSettings" style="margin-top:10px;">Save changes</button>
+  `;
+}
+
+/* ============ MOBILISER PORTAL ============ */
+function txInRange(txList, from){ return txList.filter(t=> new Date(t.date) >= from); }
+function overviewStats(range){
+  const now = new Date();
+  let from = new Date(now);
+  if(range==='daily') from.setHours(0,0,0,0);
+  else if(range==='weekly') from.setDate(now.getDate()-7);
+  else if(range==='monthly') from.setDate(1);
+  else if(range==='annually') from = new Date(now.getFullYear(),0,1);
+  const tx = txInRange(DB.transactions, from);
+  const deposits = tx.filter(t=>t.type==='deposit').reduce((s,t)=>s+t.amount,0);
+  const withdrawals = tx.filter(t=>t.type==='withdrawal').reduce((s,t)=>s+t.amount,0);
+  const loans = tx.filter(t=>t.type==='loan').reduce((s,t)=>s+t.amount,0);
+  const totalBalance = DB.members.reduce((s,m)=>s+m.balance,0);
+  return { deposits, withdrawals, loans, totalBalance, txCount: tx.length };
+}
+
+function mobiliserView(view, session){
+  if(view==='overview') return overviewBlock('mobiliser');
+  if(view==='members') return mobiliserMembers();
+  if(view==='dailyTx') return dailyTxBlock();
+  if(view==='profile') return mobiliserProfile();
+  if(view==='settings') return mobiliserSettings();
+  return '';
+}
+
+function overviewBlock(role){
+  return `
+  <div class="page-title">Overview</div>
+  <div class="page-sub">Deposit, withdrawal and loan activity across the SACCO</div>
+  <div class="range-tabs section" id="rangeTabs">
+    <button class="range-tab active" data-range="daily">Daily</button>
+    <button class="range-tab" data-range="weekly">Weekly</button>
+    <button class="range-tab" data-range="monthly">Monthly</button>
+    <button class="range-tab" data-range="annually">Annually</button>
+  </div>
+  <div class="grid grid-4" id="overviewCards"></div>
+  <div class="section" style="margin-top:24px;">
+    <div class="section-head"><h3>Members at a glance</h3></div>
+    <div class="card">
+      <table><thead><tr><th>ID</th><th>Name</th><th>Balance</th><th>Status</th></tr></thead>
+      <tbody>${DB.members.sort((a,b)=>a.id.localeCompare(b.id)).map(m=>`
+        <tr><td>${m.id}</td><td>${m.name}</td><td>${ugx(m.balance)}</td><td><span class="pill approved">${m.status}</span></td></tr>`).join('')}</tbody></table>
+    </div>
+  </div>
+  `;
+}
+function renderOverviewCards(range){
+  const s = overviewStats(range);
+  document.getElementById('overviewCards').innerHTML = `
+    <div class="card stat-card"><div class="stat-label">Total member balance</div><div class="stat-value">${ugx(s.totalBalance)}</div></div>
+    <div class="card stat-card"><div class="stat-label">Deposits (${range})</div><div class="stat-value">${ugx(s.deposits)}</div></div>
+    <div class="card stat-card"><div class="stat-label">Withdrawals (${range})</div><div class="stat-value">${ugx(s.withdrawals)}</div></div>
+    <div class="card stat-card"><div class="stat-label">Loans disbursed (${range})</div><div class="stat-value">${ugx(s.loans)}</div></div>
+  `;
+}
+
+function mobiliserMembers(){
+  const sorted = [...DB.members].sort((a,b)=>a.id.localeCompare(b.id));
+  return `
+  <div class="page-title">Manage Members</div>
+  <div class="page-sub">Add, remove and adjust member balances</div>
+
+  <div class="card section">
+    <h3 style="margin-bottom:12px; font-size:15px;">Add new member</h3>
+    <form id="addMemberForm" class="grid grid-3">
+      <div class="field"><label>Full name</label><input type="text" id="newMemberName" required></div>
+      <div class="field"><label>Phone</label><input type="text" id="newMemberPhone" required></div>
+      <div class="field"><label>Email</label><input type="text" id="newMemberEmail" required></div>
+      <div style="grid-column:1/-1;"><button class="btn btn-primary" type="submit">Add member (default password: member123)</button></div>
+    </form>
+  </div>
+
+  <div class="card section">
+    <h3 style="margin-bottom:12px; font-size:15px;">Adjust a member's balance</h3>
+    <form id="adjustBalanceForm" class="grid grid-4">
+      <div class="field"><label>Member</label>
+        <select id="adjMember">${sorted.map(m=>`<option value="${m.id}">${m.id} — ${m.name}</option>`).join('')}</select>
+      </div>
+      <div class="field"><label>Type</label>
+        <select id="adjType">
+          <option value="deposit">Deposit</option>
+          <option value="withdrawal">Withdrawal</option>
+          <option value="loan">Loan disbursement</option>
+          <option value="repayment">Loan repayment</option>
+          <option value="share">Share contribution</option>
+        </select>
+      </div>
+      <div class="field"><label>Amount (UGX)</label><input type="number" min="1000" step="500" id="adjAmount" required></div>
+      <div class="field"><label>Note</label><input type="text" id="adjNote" placeholder="Optional"></div>
+      <div style="grid-column:1/-1;"><button class="btn btn-primary" type="submit">Record transaction</button></div>
+    </form>
+  </div>
+
+  <div class="card">
+    <table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Balance</th><th>Joined</th><th></th></tr></thead>
+    <tbody>${sorted.map(m=>`
+      <tr><td>${m.id}</td><td>${m.name}</td><td>${m.phone}</td><td>${ugx(m.balance)}</td><td>${fmtDate(m.joined).split(',')[0]}</td>
+      <td><button class="btn btn-danger btn-sm removeMemberBtn" data-id="${m.id}">Remove</button></td></tr>`).join('')}</tbody></table>
+  </div>
+  `;
+}
+
+function dailyTxBlock(){
+  const today = new Date(); today.setHours(0,0,0,0);
+  const tx = txInRange(DB.transactions, today).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const groups = { deposit:[], withdrawal:[], loan:[], repayment:[] };
+  tx.forEach(t=>{ if(groups[t.type]) groups[t.type].push(t); });
+  const section = (label,key)=>`
+    <div class="section">
+      <div class="section-head"><h3>${ICONS[key]||''} ${label}</h3></div>
+      <div class="card">
+        ${groups[key].length? groups[key].map(t=>{
+          const m = getMember(t.memberId);
+          return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13.5px;">
+            <span>${m? m.name : t.memberId} (${t.memberId})</span><span>${ugx(t.amount)}</span></div>`;
+        }).join('') : `<div class="empty-state">No ${label.toLowerCase()} today.</div>`}
+      </div>
+    </div>`;
+  return `
+  <div class="page-title">Daily Transactions</div>
+  <div class="page-sub">${new Date().toLocaleDateString('en-GB',{weekday:'long', day:'2-digit', month:'long', year:'numeric'})}</div>
+  ${section('Deposits','deposit')}
+  ${section('Withdrawals','withdrawal')}
+  ${section('Loans','loan')}
+  ${section('Repayments','repayment')}
+  `;
+}
+
+function mobiliserProfile(){
+  const p = DB.mobiliser;
+  return `
+  <div class="page-title">Profile</div>
+  <div class="page-sub">Update your personal details</div>
+  <div class="card grid grid-2">
+    <div class="field"><label>Name</label><input type="text" id="mobName" value="${p.name}"></div>
+    <div class="field"><label>Phone</label><input type="text" id="mobPhone" value="${p.phone}"></div>
+    <div class="field"><label>Email</label><input type="text" id="mobEmail" value="${p.email}" style="grid-column:1/-1;"></div>
+  </div>
+  <button class="btn btn-primary" id="saveMobProfile" style="margin-top:10px;">Save changes</button>
+  `;
+}
+
+function mobiliserSettings(){
+  return `
+  <div class="page-title">Settings</div>
+  <div class="page-sub">Credentials — mobiliser and admin logins can only be changed here</div>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3 style="margin-bottom:12px; font-size:15px;">Your (Mobiliser) credentials</h3>
+      <form id="mobCredsForm">
+        <div class="field"><label>Mobiliser ID</label><input type="text" id="mobId" value="${DB.mobiliser.id}"></div>
+        <div class="field"><label>New password</label>
+          <div class="pw-wrap"><input type="password" id="mobNewPw" placeholder="Leave blank to keep current"><button type="button" class="pw-toggle" data-target="mobNewPw">👁</button></div>
+        </div>
+        <button class="btn btn-primary" type="submit">Update mobiliser credentials</button>
+      </form>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:12px; font-size:15px;">Admin credentials</h3>
+      <form id="adminCredsForm">
+        <div class="field"><label>Admin ID</label><input type="text" id="adminIdField" value="${DB.admin.id}"></div>
+        <div class="field"><label>New password</label>
+          <div class="pw-wrap"><input type="password" id="adminNewPw" placeholder="Leave blank to keep current"><button type="button" class="pw-toggle" data-target="adminNewPw">👁</button></div>
+        </div>
+        <button class="btn btn-primary" type="submit">Update admin credentials</button>
+      </form>
+    </div>
+  </div>
+  `;
+}
+
+/* ============ ADMIN PORTAL ============ */
+function adminView(view, session){
+  if(view==='overview') return overviewBlock('admin');
+  if(view==='members') return adminMembers();
+  if(view==='loans') return adminLoans();
+  if(view==='profile') return adminProfile();
+  if(view==='settings') return adminSettings();
+  return '';
+}
+function adminMembers(){
+  const sorted = [...DB.members].sort((a,b)=>a.id.localeCompare(b.id));
+  return `
+  <div class="page-title">Members Available</div>
+  <div class="page-sub">${sorted.length} registered members</div>
+  <div class="card">
+    <table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Balance</th><th>Joined</th></tr></thead>
+    <tbody>${sorted.map(m=>`<tr><td>${m.id}</td><td>${m.name}</td><td>${m.phone}</td><td>${m.email}</td><td>${ugx(m.balance)}</td><td>${fmtDate(m.joined).split(',')[0]}</td></tr>`).join('')}</tbody></table>
+  </div>
+  `;
+}
+function adminLoans(){
+  const loans = [...DB.loans].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  return `
+  <div class="page-title">Loans &amp; Requests</div>
+  <div class="page-sub">Approve or reject pending loan requests</div>
+  <div class="card">
+    <table><thead><tr><th>Member</th><th>Amount</th><th>Purpose</th><th>Status</th><th>Date</th><th></th></tr></thead>
+    <tbody>${loans.length? loans.map(l=>{
+      const m = getMember(l.memberId);
+      return `<tr><td>${m?m.name:l.memberId} (${l.memberId})</td><td>${ugx(l.amount)}</td><td>${l.purpose}</td>
+      <td><span class="pill ${l.status}">${l.status}</span></td><td>${fmtDate(l.date).split(',')[0]}</td>
+      <td>${l.status==='pending'? `<div class="gap8"><button class="btn btn-primary btn-sm loanDecisionBtn" data-id="${l.id}" data-decision="approved">Approve</button><button class="btn btn-danger btn-sm loanDecisionBtn" data-id="${l.id}" data-decision="rejected">Reject</button></div>` : '—'}</td></tr>`;
+    }).join('') : `<tr><td colspan="6" class="empty-state">No loan requests yet.</td></tr>`}</tbody></table>
+  </div>
+  `;
+}
+function adminProfile(){
+  const p = DB.admin;
+  return `
+  <div class="page-title">Profile Details</div>
+  <div class="page-sub">Update your personal details (ID and password are managed by the mobiliser)</div>
+  <div class="card grid grid-2">
+    <div class="field"><label>Name</label><input type="text" id="adminName" value="${p.name}"></div>
+    <div class="field"><label>Phone</label><input type="text" id="adminPhone" value="${p.phone}"></div>
+    <div class="field"><label>Email</label><input type="text" id="adminEmail" value="${p.email}" style="grid-column:1/-1;"></div>
+  </div>
+  <button class="btn btn-primary" id="saveAdminProfile" style="margin-top:10px;">Save changes</button>
+  `;
+}
+function adminSettings(){
+  return `
+  <div class="page-title">Settings</div>
+  <div class="page-sub">Notification preferences</div>
+  <div class="card">
+    <p class="small-note">Admin ID and password can only be changed by the mobiliser, from the Mobiliser Settings page. This keeps a single point of accountability for the SACCO's top-level credentials.</p>
+  </div>
+  `;
+}
+
+function cap(s){ return s? s.charAt(0).toUpperCase()+s.slice(1) : ''; }
+
+/* ================= EVENT HANDLERS PER VIEW ================= */
+function attachViewHandlers(session){
+  document.querySelectorAll('.pw-toggle').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const t = document.getElementById(btn.dataset.target);
+      if(!t) return;
+      t.type = t.type==='password' ? 'text' : 'password';
+      btn.textContent = t.type==='password' ? '👁' : '🙈';
+    });
+  });
+
+  /* --- member handlers --- */
+  const loanForm = document.getElementById('loanRequestForm');
+  if(loanForm) loanForm.addEventListener('submit', e=>{
+    e.preventDefault();
+    const amount = Number(document.getElementById('loanAmount').value);
+    const purpose = document.getElementById('loanPurpose').value.trim();
+    DB.loans.push({ id:uid('LN'), memberId:session.id, amount, purpose, status:'pending', date:todayISO() });
+    saveDB(DB);
+    pushNotification({ to:'ADMIN', title:'New loan request', message:`${getMember(session.id).name} requested ${ugx(amount)}`, kind:'loan' });
+    toast('Loan request submitted for admin review.');
+    renderView();
+  });
+
+  const pwForm = document.getElementById('pwForm');
+  if(pwForm) pwForm.addEventListener('submit', e=>{
+    e.preventDefault();
+    const m = getMember(session.id);
+    const cur = document.getElementById('curPw').value, nw = document.getElementById('newPw').value, cf = document.getElementById('confPw').value;
+    if(cur !== m.password){ toast('Current password is incorrect.'); return; }
+    if(nw !== cf){ toast('New passwords do not match.'); return; }
+    m.password = nw; saveDB(DB); toast('Password updated successfully.'); pwForm.reset();
+  });
+
+  const avatarBtn = document.getElementById('avatarBtn');
+  if(avatarBtn) avatarBtn.addEventListener('click', ()=> document.getElementById('avatarInput').click());
+  const avatarInput = document.getElementById('avatarInput');
+  if(avatarInput) avatarInput.addEventListener('change', e=>{
+    const file = e.target.files[0]; if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{ getMember(session.id).avatar = reader.result; saveDB(DB); renderView(); buildMenu(); toast('Profile picture updated.'); };
+    reader.readAsDataURL(file);
+  });
+
+  const saveMemberSettings = document.getElementById('saveMemberSettings');
+  if(saveMemberSettings) saveMemberSettings.addEventListener('click', ()=>{
+    const m = getMember(session.id);
+    m.phone = document.getElementById('setPhone').value; m.email = document.getElementById('setEmail').value;
+    saveDB(DB); toast('Settings saved.');
+  });
+
+  if(currentView==='growth'){ drawGrowthChart(session.id); }
+
+  /* --- mobiliser handlers --- */
+  const rangeTabs = document.getElementById('rangeTabs');
+  if(rangeTabs){
+    renderOverviewCards('daily');
+    rangeTabs.querySelectorAll('.range-tab').forEach(tab=>{
+      tab.addEventListener('click', ()=>{
+        rangeTabs.querySelectorAll('.range-tab').forEach(t=>t.classList.remove('active'));
+        tab.classList.add('active'); renderOverviewCards(tab.dataset.range);
+      });
+    });
+  }
+  const addMemberForm = document.getElementById('addMemberForm');
+  if(addMemberForm) addMemberForm.addEventListener('submit', e=>{
+    e.preventDefault();
+    const id = 'M-' + String(DB.nextMemberSeq).padStart(4,'0'); DB.nextMemberSeq++;
+    DB.members.push({ id, password:'member123', name:document.getElementById('newMemberName').value.trim(),
+      phone:document.getElementById('newMemberPhone').value.trim(), email:document.getElementById('newMemberEmail').value.trim(),
+      avatar:'', balance:0, joined:todayISO(), status:'active' });
+    saveDB(DB); toast(`Member ${id} added with default password member123.`); renderView();
+  });
+  document.querySelectorAll('.removeMemberBtn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if(!confirm(`Remove member ${btn.dataset.id}? This cannot be undone.`)) return;
+      DB.members = DB.members.filter(m=>m.id!==btn.dataset.id);
+      saveDB(DB); toast('Member removed.'); renderView();
+    });
+  });
+  const adjustForm = document.getElementById('adjustBalanceForm');
+  if(adjustForm) adjustForm.addEventListener('submit', e=>{
+    e.preventDefault();
+    const memberId = document.getElementById('adjMember').value;
+    const type = document.getElementById('adjType').value;
+    const amount = Number(document.getElementById('adjAmount').value);
+    const note = document.getElementById('adjNote').value.trim();
+    const m = getMember(memberId);
+    if(type==='withdrawal') m.balance -= amount; else m.balance += amount;
+    DB.transactions.push({ id:uid('TX'), memberId, type, amount, note, date:todayISO(), by:'mobiliser' });
+    saveDB(DB);
+    pushNotification({ to:memberId, title:`${cap(type)} recorded`, message:`${cap(type)} of ${ugx(amount)} by your mobiliser. New balance: ${ugx(m.balance)}`, kind:type });
+    toast('Transaction recorded and member notified.');
+    renderView();
+  });
+  const saveMobProfile = document.getElementById('saveMobProfile');
+  if(saveMobProfile) saveMobProfile.addEventListener('click', ()=>{
+    DB.mobiliser.name = document.getElementById('mobName').value; DB.mobiliser.phone = document.getElementById('mobPhone').value; DB.mobiliser.email = document.getElementById('mobEmail').value;
+    saveDB(DB); buildMenu(); toast('Profile saved.');
+  });
+  const mobCredsForm = document.getElementById('mobCredsForm');
+  if(mobCredsForm) mobCredsForm.addEventListener('submit', e=>{
+    e.preventDefault();
+    DB.mobiliser.id = document.getElementById('mobId').value.trim() || DB.mobiliser.id;
+    const npw = document.getElementById('mobNewPw').value;
+    if(npw) DB.mobiliser.password = npw;
+    setSession({ role:'mobiliser', id: DB.mobiliser.id });
+    saveDB(DB); buildMenu(); toast('Mobiliser credentials updated.');
+  });
+  const adminCredsForm = document.getElementById('adminCredsForm');
+  if(adminCredsForm) adminCredsForm.addEventListener('submit', e=>{
+    e.preventDefault();
+    DB.admin.id = document.getElementById('adminIdField').value.trim() || DB.admin.id;
+    const npw = document.getElementById('adminNewPw').value;
+    if(npw) DB.admin.password = npw;
+    saveDB(DB); toast('Admin credentials updated.');
+  });
+
+  /* --- admin handlers --- */
+  document.querySelectorAll('.loanDecisionBtn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const loan = DB.loans.find(l=>l.id===btn.dataset.id);
+      loan.status = btn.dataset.decision; loan.decisionDate = todayISO();
+      if(loan.status==='approved'){
+        const m = getMember(loan.memberId); m.balance += loan.amount;
+        DB.transactions.push({ id:uid('TX'), memberId:loan.memberId, type:'loan', amount:loan.amount, note:'Loan disbursed: '+loan.purpose, date:todayISO(), by:'admin' });
+      }
+      saveDB(DB);
+      pushNotification({ to:loan.memberId, title:`Loan ${loan.status}`, message:`Your loan request of ${ugx(loan.amount)} was ${loan.status} by the admin.`, kind: loan.status==='approved'?'approve':'reject' });
+      toast(`Loan ${loan.status}.`); renderView();
+    });
+  });
+  const saveAdminProfile = document.getElementById('saveAdminProfile');
+  if(saveAdminProfile) saveAdminProfile.addEventListener('click', ()=>{
+    DB.admin.name = document.getElementById('adminName').value; DB.admin.phone = document.getElementById('adminPhone').value; DB.admin.email = document.getElementById('adminEmail').value;
+    saveDB(DB); buildMenu(); toast('Profile saved.');
+  });
+}
+
+/* ---------------- growth chart (canvas) ---------------- */
+function drawGrowthChart(memberId){
+  const canvas = document.getElementById('growthCanvas'); if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio||1;
+  const w = canvas.clientWidth, h = 260;
+  canvas.width = w*dpr; canvas.height = h*dpr; ctx.scale(dpr,dpr);
+
+  const tx = memberTx(memberId).slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
+  let bal = 0; const points = [{x:0,y:0,label:'Start'}];
+  tx.forEach((t,i)=>{ bal += t.type==='withdrawal' ? -t.amount : t.amount; points.push({x:i+1,y:bal,label:fmtDate(t.date).split(',')[0]}); });
+
+  const styles = getComputedStyle(document.body);
+  const armyColor = styles.getPropertyValue('--army-light').trim() || '#7c8f45';
+  const textColor = styles.getPropertyValue('--muted').trim() || '#9fb0c9';
+
+  const pad = 36;
+  const maxY = Math.max(...points.map(p=>p.y), 1);
+  const minY = Math.min(...points.map(p=>p.y), 0);
+  const xStep = points.length>1 ? (w-pad*2)/(points.length-1) : 0;
+  const yScale = (h-pad*2) / ((maxY-minY)||1);
+  const toX = i => pad + i*xStep;
+  const toY = v => h-pad - (v-minY)*yScale;
+
+  ctx.clearRect(0,0,w,h);
+  // gridlines
+  ctx.strokeStyle = 'rgba(159,176,201,.15)'; ctx.lineWidth=1;
+  for(let g=0; g<=4; g++){ const y = pad + g*(h-pad*2)/4; ctx.beginPath(); ctx.moveTo(pad,y); ctx.lineTo(w-pad,y); ctx.stroke(); }
+
+  // line
+  ctx.beginPath();
+  points.forEach((p,i)=>{ const x=toX(i), y=toY(p.y); i===0?ctx.moveTo(x,y):ctx.lineTo(x,y); });
+  ctx.strokeStyle = armyColor; ctx.lineWidth=2.5; ctx.lineJoin='round'; ctx.stroke();
+
+  // fill under line
+  const grad = ctx.createLinearGradient(0,pad,0,h-pad);
+  grad.addColorStop(0, 'rgba(124,143,69,.35)'); grad.addColorStop(1,'rgba(124,143,69,0)');
+  ctx.lineTo(toX(points.length-1), h-pad); ctx.lineTo(toX(0), h-pad); ctx.closePath();
+  ctx.fillStyle = grad; ctx.fill();
+
+  // points
+  points.forEach((p,i)=>{ ctx.beginPath(); ctx.arc(toX(i),toY(p.y),3,0,Math.PI*2); ctx.fillStyle=armyColor; ctx.fill(); });
+
+  ctx.fillStyle = textColor; ctx.font='11px Inter';
+  ctx.fillText(ugx(maxY), 4, pad+4); ctx.fillText(ugx(minY), 4, h-pad+4);
+}
+
+/* ================= USSD SIMULATOR ================= */
+const ussdState = { step:0, memberId:'', amount:0 };
+document.getElementById('openUssd').addEventListener('click', e=>{
+  e.preventDefault();
+  ussdState.step = 0;
+  document.getElementById('ussdOverlay').classList.add('show');
+  ussdPrint("*213#\n\nWelcome to Busega Market SACCO\n1. Check balance\n2. Deposit\n3. Withdraw\n4. Loan request\n5. Transactions\n\nReply with option number.");
+});
+document.getElementById('closeUssd').addEventListener('click', ()=> document.getElementById('ussdOverlay').classList.remove('show'));
+document.getElementById('ussdOverlay').addEventListener('click', e=>{ if(e.target.id==='ussdOverlay') document.getElementById('ussdOverlay').classList.remove('show'); });
+
+function ussdPrint(text){ document.getElementById('ussdScreen').textContent = text; document.getElementById('ussdInput').value=''; document.getElementById('ussdInput').focus(); }
+
+document.getElementById('ussdInput').addEventListener('keydown', e=>{
+  if(e.key !== 'Enter') return;
+  const val = e.target.value.trim();
+  ussdHandle(val);
+});
+function ussdHandle(val){
+  if(ussdState.step===0){
+    if(['1','2','3','4','5'].includes(val)){
+      ussdState.choice = val; ussdState.step = 1;
+      ussdPrint("Enter your Member ID (e.g. M-0001):");
+    } else { ussdPrint("Invalid option. Reply with a number 1-5:"); }
+    return;
+  }
+  if(ussdState.step===1){
+    ussdState.memberId = val.toUpperCase(); ussdState.step = 2;
+    ussdPrint("Enter your PIN / password:");
+    return;
+  }
+  if(ussdState.step===2){
+    const m = getMember(ussdState.memberId);
+    if(!m || m.password !== val){ ussdPrint("Incorrect Member ID or password. Session ended.\n\nDial *213# to try again."); ussdState.step=0; return; }
+    ussdState.member = m;
+    if(ussdState.choice==='1'){ ussdPrint(`Your balance is ${ugx(m.balance)}.\n\nDial *213# for more options.`); ussdState.step=0; return; }
+    if(ussdState.choice==='5'){
+      const tx = memberTx(m.id).slice(0,5);
+      const lines = tx.length? tx.map(t=>`${cap(t.type)} ${ugx(t.amount)} — ${fmtDate(t.date).split(',')[0]}`).join('\n') : 'No transactions yet.';
+      ussdPrint(`Last transactions:\n${lines}\n\nDial *213# for more options.`); ussdState.step=0; return;
+    }
+    if(ussdState.choice==='2' || ussdState.choice==='3'){
+      ussdState.step = 3; ussdPrint(`Enter amount to ${ussdState.choice==='2'?'deposit':'withdraw'} (UGX):`); return;
+    }
+    if(ussdState.choice==='4'){ ussdState.step = 4; ussdPrint("Enter loan amount requested (UGX):"); return; }
+  }
+  if(ussdState.step===3){
+    const amt = Number(val);
+    if(!amt || amt<=0){ ussdPrint("Enter a valid amount:"); return; }
+    const type = ussdState.choice==='2' ? 'deposit' : 'withdrawal';
+    if(type==='withdrawal'){
+      if(amt > ussdState.member.balance){ ussdPrint(`Insufficient balance. Available: ${ugx(ussdState.member.balance)}.\n\nDial *213# to try again.`); ussdState.step=0; return; }
+      ussdState.member.balance -= amt;
+    } else { ussdState.member.balance += amt; }
+    DB.transactions.push({ id:uid('TX'), memberId:ussdState.member.id, type, amount:amt, note:'Recorded via USSD *213#', date:todayISO(), by:'ussd' });
+    saveDB(DB);
+    ussdPrint(`${cap(type)} of ${ugx(amt)} successful.\nNew balance: ${ugx(ussdState.member.balance)}.\n\nDial *213# for more options.`);
+    ussdState.step = 0;
+    return;
+  }
+  if(ussdState.step===4){
+    const amt = Number(val);
+    if(!amt || amt<=0){ ussdPrint("Enter a valid amount:"); return; }
+    DB.loans.push({ id:uid('LN'), memberId:ussdState.member.id, amount:amt, purpose:'Requested via USSD', status:'pending', date:todayISO() });
+    saveDB(DB);
+    pushNotification({ to:'ADMIN', title:'New loan request (USSD)', message:`${ussdState.member.name} requested ${ugx(amt)} via *213#`, kind:'loan' });
+    ussdPrint(`Loan request of ${ugx(amt)} submitted.\nYou'll be notified once the admin decides.\n\nDial *213# for more options.`);
+    ussdState.step = 0;
+    return;
+  }
+}
+
+/* ---------------- boot: resume session if present ---------------- */
+(function boot(){
+  const session = getSession();
+  if(session){
+    const valid = (session.role==='admin' && DB.admin.id===session.id) ||
+                  (session.role==='mobiliser' && DB.mobiliser.id===session.id) ||
+                  (session.role==='member' && getMember(session.id));
+    if(valid) enterApp(); else clearSession();
+  }
+})();
+</script>
+</body>
+</html>
